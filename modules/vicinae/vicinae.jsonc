@@ -1,0 +1,171 @@
+// This configuration is merged with the default vicinae configuration file, which you can obtain by running the `vicinae config default` command.
+// Every item defined in this file takes precedence over the values defined in the default config or any other imported file.
+//
+// You can make manual edits to this file, however you should keep in mind that this file may be written to by vicinae when a configuration change is made through the GUI.
+// When that happens, any custom comments or formatting will be lost.
+//
+// If you want to maintain a configuration file with your own comments and formatting, you should create a separate file and add it to the 'imports' array.
+//
+// Learn more about configuration at https://docs.vicinae.com/config
+
+{
+   "$schema": "https://vicinae.com/schemas/config.json",
+   "pop_to_root_on_close": true,
+   "encrypt_sensitive_data": true,
+   "favicon_service": "twenty",
+   "search_files_in_root": false,
+   "font": {
+      "normal": {
+         "family": "CaskaydiaMono Nerd Font Propo",
+         "size": 11
+      }
+   },
+   "theme": {
+      "light": {
+         "name": "evergarden-spring",
+         "icon_theme": "Adwaita"
+      },
+      "dark": {
+         "name": "noctalia",
+         "icon_theme": "Adwaita"
+      }
+   },
+   "launcher_window": {
+      "opacity": 1
+   },
+   "favorites": [
+      "power:suspend",
+      "clipboard:history"
+   ],
+   "providers": {
+      "applications": {
+         "preferences": {
+            "defaultAction": "launch"
+         }
+      },
+      "clipboard": {
+         "preferences": {
+            "encryption": true,
+            "eraseOnStartup": false,
+            "ignorePasswords": true,
+            "monitoring": true
+         },
+         "entrypoints": {
+            "history": {
+               "preferences": {
+                  "defaultAction": "copy"
+               }
+            }
+         }
+      },
+      "core": {
+         "entrypoints": {
+            "about": {
+               "enabled": false
+            },
+            "documentation": {
+               "enabled": false
+            },
+            "keybind-settings": {
+               "enabled": false
+            },
+            "manage-fallback": {
+               "enabled": false
+            },
+            "oauth-token-store": {
+               "enabled": false
+            },
+            "open-default-config": {
+               "enabled": false
+            },
+            "reload-scripts": {
+               "enabled": false
+            },
+            "report-bug": {
+               "enabled": false
+            },
+            "settings": {
+               "enabled": false
+            },
+            "sponsor": {
+               "enabled": false
+            }
+         }
+      },
+      "developer": {
+         "enabled": false
+      },
+      "font": {
+         "enabled": false
+      },
+      "power": {
+         "entrypoints": {
+            "hibernate": {
+               "enabled": false
+            },
+            "lock": {
+               "enabled": false
+            },
+            "logout": {
+               "preferences": {
+                  "confirm": false,
+                  "customProgram": "hyprctl dispatch exit"
+               }
+            },
+            "power-off": {
+               "alias": "Shutdown",
+               "preferences": {
+                  "confirm": false
+               }
+            },
+            "reboot": {
+               "preferences": {
+                  "confirm": false
+               }
+            },
+            "sleep": {
+               "enabled": false
+            },
+            "soft-reboot": {
+               "enabled": false
+            },
+            "suspend": {
+               "preferences": {
+                  "confirm": false
+               }
+            }
+         }
+      },
+      "system": {
+         "entrypoints": {
+            "toggle-mute": {
+               "enabled": false
+            },
+            "volume-0": {
+               "enabled": false
+            },
+            "volume-100": {
+               "enabled": false
+            },
+            "volume-25": {
+               "enabled": false
+            },
+            "volume-50": {
+               "enabled": false
+            },
+            "volume-75": {
+               "enabled": false
+            },
+            "volume-down": {
+               "enabled": false
+            },
+            "volume-up": {
+               "enabled": false
+            }
+         }
+      },
+      "theme": {
+         "enabled": false
+      }
+   }
+}

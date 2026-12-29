@@ -1,0 +1,405 @@
+[audio]
+enable_overdrive = true
+
+[bar.default]
+center = [ "active_window" ]
+end = [ "tray", "network", "group:g2", "screenshot", "group:g3", "clock" ]
+margin_edge = 0
+margin_ends = 0
+position = "bottom"
+radius = 0
+shadow = false
+start = [ "group:g1", "workspace-groups", "workspaces" ]
+thickness = 35
+widget_spacing = 10
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    enabled = true
+    fill = "surface_container"
+    id = "g1"
+    members = [ "session", "control-center" ]
+    opacity = 1.0
+    padding = 6.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    enabled = true
+    fill = "surface_container"
+    id = "g2"
+    members = [ "volume", "input_volume" ]
+    opacity = 1.0
+    padding = 6.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    enabled = true
+    fill = "surface_container"
+    id = "g3"
+    members = [ "brightness", "battery" ]
+    opacity = 1.0
+    padding = 6.0
+
+[control_center]
+hidden_tabs = [ "monitor" ]
+
+[control_center.calendar]
+show_events_card = false
+
+[[control_center.shortcuts]]
+type = "wifi"
+
+[[control_center.shortcuts]]
+type = "caffeine"
+
+[[control_center.shortcuts]]
+type = "wallpaper"
+
+[[control_center.shortcuts]]
+type = "notification"
+
+[[control_center.shortcuts]]
+type = "patrykmil/monitors:open"
+
+[desktop_widgets]
+enabled = false
+schema_version = 2
+widget_order = []
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget]
+
+[dock]
+auto_hide = true
+background_opacity = 0.72
+compositor_blur = false
+enabled = true
+icon_size = 38
+inactive_scale = 0.6
+position = "left"
+reserve_space = false
+shadow = false
+show_dots = true
+
+[hooks]
+wallpaper_changed = "wallpaperSchedule"
+
+[hot_corners]
+delay_ms = 500
+enabled = true
+
+    [hot_corners.top_right]
+    action = "window_switcher"
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = true
+    timeout = 900.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 300.0
+
+[location]
+address = "Kraków, Poland"
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [
+    "lockscreen-login-box@DP-3",
+    "lockscreen-login-box@FALLBACK",
+    "lockscreen-login-box@vnc0",
+    "lockscreen-login-box@HDMI-A-3",
+    "lockscreen-login-box@eDP-1",
+    "lockscreen-login-box@DP-2"
+]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-3"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "DP-3"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-3".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = false
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = false
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@FALLBACK"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "FALLBACK"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@FALLBACK".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = false
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = false
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@vnc0"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 640.0
+    cy = 477.3333
+    output = "vnc0"
+    placement_height = 720.0
+    placement_width = 1280.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@vnc0".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-3"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "HDMI-A-3"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-3".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 196.0
+    box_width = 720.0
+    cx = 800.0
+    cy = 781.0
+    output = "eDP-1"
+    placement_height = 900.0
+    placement_width = 1600.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
+    box_height = 196.0
+    box_width = 720.0
+    cx = 960.0
+    cy = 961.0
+    output = "DP-2"
+    placement_height = 0.0
+    placement_width = 0.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[nightlight]
+enabled = false
+force = true
+temperature_day = 4000
+temperature_night = 3500
+
+[notification]
+position = "bottom_right"
+
+[osd.kinds]
+lock_keys = false
+media = false
+volume = false
+
+[plugins]
+enabled = [ "patrykmil/groups", "patrykmil/monitors" ]
+
+[shell]
+clipboard_enabled = false
+corner_radius_scale = 0.30000000447034836
+polkit_agent = true
+screen_time_enabled = true
+time_format = "{:%H:%M:%S}"
+
+    [shell.panel]
+    floating_offset = 6
+    open_near_click_control_center = true
+
+    [shell.screenshot]
+    annotate = true
+    close_on_copy = false
+    close_on_save = false
+    directory = "/home/ptrk/Screencapture"
+    filename_pattern = "screenshot_%Y-%m-%d_%H:%M:%S"
+    remember_last_region = true
+    skip_annotate_on_copy_save = true
+
+    [shell.window_switcher]
+    style = "compact"
+
+[theme]
+builtin = "Eldritch"
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "vibrant"
+
+    [theme.templates]
+    builtin_ids = [ "btop", "gtk3", "gtk4", "helix", "hyprland", "luciole", "qt", "umbriel", "wezterm" ]
+    community_ids = [ "bat", "micro", "opencode", "vicinae", "zen-browser" ]
+
+[wallpaper]
+directory = "/home/ptrk/wallpapers"
+transition = [ "fade" ]
+
+    [wallpaper.automation]
+    interval_seconds = 600
+    order = "alphabetical"
+
+    [wallpaper.default]
+    path = "/home/ptrk/wallpapers/other/SupermassiveBinaryBlackHoles.png"
+
+    [wallpaper.last]
+    path = "/home/ptrk/wallpapers/other/SupermassiveBinaryBlackHoles.png"
+
+    [wallpaper.monitors.DP-3]
+    path = "/home/ptrk/wallpapers/other/SupermassiveBinaryBlackHoles.png"
+
+[widget.custom_button_2]
+type = "custom_button"
+
+[widget.input_volume]
+mute_color = "on_surface"
+show_label = false
+
+[widget.network]
+show_label = false
+
+[widget.volume]
+mute_color = "on_surface"
+
+[widget.workspace-groups]
+type = "patrykmil/groups:workspace-groups"
+active_pill_size = 1.8
+capsule_radius = 2
+enabled = false
+inactive_pill_size = 1.8
+occupied_color = "on_secondary"
+scale = 1.1
+
+# The built-in workspaces widget keeps the same look if you put it on the bar.
+[widget.workspaces]
+active_pill_size = 1.8
+capsule_radius = 2
+focused_output_only = true
+inactive_pill_size = 1.8
+monitors = [ "*" ]
+occupied_color = "on_secondary"
+scale = 1.1

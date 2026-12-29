@@ -1,0 +1,68 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "plugin": [
+        "@mohak34/opencode-notifier@latest",
+        "@dietrichgebert/ponytail"
+    ],
+    "permission": {
+        "external_directory": {
+            "*": "ask",
+            "/tmp/opencode/*": "allow",
+            "~/.config/*": "allow",
+            "/nix/*": "allow"
+        }
+    },
+    "websearch": {
+        "provider": "random"
+    },
+    "providers": {
+        "groq": {
+            "settings": {
+                "apiKey": "{file:~/.local/share/agenix/opencode-groq-key}"
+            }
+        },
+        "openrouter": {
+            "settings": {
+                "apiKey": "{file:~/.local/share/agenix/opencode-openrouter-key}"
+            }
+        },
+        "cerebras": {
+            "settings": {
+                "apiKey": "{file:~/.local/share/agenix/opencode-cerebras-key}"
+            }
+        },
+        "modal": {
+            "settings": {
+                "apiKey": "{file:~/.local/share/agenix/opencode-modal-key}"
+            }
+        },
+        "orcarouter": {
+            "settings": {
+                "apiKey": "{file:~/.local/share/agenix/opencode-orcarouter-key}"
+            }
+        },
+        "azure": {
+            "settings": {
+                "apiKey": "{file:~/.local/share/agenix/opencode-azure-key}",
+                "resourceName": "test1234567890987654321"
+            }
+        },
+        "amd": {
+            "settings": {
+                "apiKey": "{file:~/.local/share/agenix/opencode-amd-key}"
+            }
+        }
+    },
+    "mcp": {
+        // "Neon": {
+        //     "type": "remote",
+        //     "url": "https://mcp.neon.tech/mcp",
+        //     "enabled": true
+        // },
+        // "vercel": {
+        //     "type": "remote",
+        //     "url": "https://mcp.vercel.com",
+        //     "enabled": true
+        // }
+    }
+}

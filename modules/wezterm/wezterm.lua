@@ -1,0 +1,41 @@
+local wezterm = require("wezterm")
+
+return {
+  color_scheme = "Noctalia",
+  font = wezterm.font("CaskaydiaMono Nerd Font Mono"),
+  font_size = 12,
+  command_palette_rows = 5,
+  window_close_confirmation = "NeverPrompt",
+  use_fancy_tab_bar = false,
+  hide_tab_bar_if_only_one_tab = true,
+  tab_max_width = 25,
+  enable_scroll_bar = true,
+  tab_bar_at_bottom = true,
+
+  keys = {
+    { key = "t", mods = "CTRL", action = wezterm.action.SpawnTab "DefaultDomain" },
+    { key = "w", mods = "CTRL", action = wezterm.action.CloseCurrentTab { confirm = false } },
+    { key = "1", mods = "CTRL", action = wezterm.action.ActivateTab(0) },
+    { key = "2", mods = "CTRL", action = wezterm.action.ActivateTab(1) },
+    { key = "3", mods = "CTRL", action = wezterm.action.ActivateTab(2) },
+    { key = "4", mods = "CTRL", action = wezterm.action.ActivateTab(3) },
+    { key = "5", mods = "CTRL", action = wezterm.action.ActivateTab(4) },
+    { key = "6", mods = "CTRL", action = wezterm.action.ActivateTab(5) },
+    { key = "7", mods = "CTRL", action = wezterm.action.ActivateTab(6) },
+    { key = "8", mods = "CTRL", action = wezterm.action.ActivateTab(7) },
+    -- { key = "p", mods = "CTRL", action = wezterm.action.SplitHorizontal { domain = "CurrentPaneDomain" } },
+    -- { key = "n", mods = "CTRL", action = wezterm.action.SplitVertical { domain = "CurrentPaneDomain" } },
+    -- { key = "q", mods = "CTRL", action = wezterm.action.CloseCurrentPane { confirm = false } },
+    { key = "LeftArrow", mods = "ALT", action = wezterm.action.ActivatePaneDirection "Left" },
+    { key = "RightArrow", mods = "ALT", action = wezterm.action.ActivatePaneDirection "Right" },
+    { key = "UpArrow", mods = "ALT", action = wezterm.action.ActivatePaneDirection "Up" },
+    { key = "DownArrow", mods = "ALT", action = wezterm.action.ActivatePaneDirection "Down" },
+    { key = "LeftArrow", mods = "CTRL|SHIFT", action = wezterm.action.DisableDefaultAssignment },
+    { key = "RightArrow", mods = "CTRL|SHIFT", action = wezterm.action.DisableDefaultAssignment },
+    { key = "UpArrow", mods = "CTRL|SHIFT", action = wezterm.action.DisableDefaultAssignment },
+    { key = "DownArrow", mods = "CTRL|SHIFT", action = wezterm.action.DisableDefaultAssignment },
+    { key = "v", mods = "CTRL", action = wezterm.action.PasteFrom "Clipboard" },
+    -- Wezterm sends Ctrl+Backspace as 0x08, the same byte as Ctrl+H. Send Alt+Backspace instead.
+    { key = "Backspace", mods = "CTRL", action = wezterm.action.SendString "\x1b\x7f" },
+  },
+}
