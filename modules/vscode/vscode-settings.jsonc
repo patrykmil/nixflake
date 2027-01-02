@@ -309,5 +309,8 @@
     },
     "gremlins.showInProblemPane": true,
     "intellij.region": "europe",
-    "intellij.dataSharing": "anonymous"
+    "intellij.dataSharing": "anonymous",
+    "chat.defaultConfiguration": {
+        "mode": "autopilot"
+    }
 }
