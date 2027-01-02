@@ -1,5 +1,6 @@
 #!/usr/bin/env lua
--- Bright — control hyprsunset gamma/temperature, persisted in monitors.toml.
+-- Bright — control gamma/temperature, persisted in monitors.toml.
+-- Hyprland uses hyprsunset; other compositors use wl-gammarelay-rs.
 -- Same CLI as the old brightness.py, so `bright`, the boot hook and hypridle
 -- keep working; the Noctalia monitors plugin reads and writes the same file.
 
@@ -82,10 +83,35 @@ local function save(gamma, temp)
   write_lines(lines)
 end
 
+local function is_hyprland()
+  local sig = os.getenv("HYPRLAND_INSTANCE_SIGNATURE")
+  local runtime = os.getenv("XDG_RUNTIME_DIR")
+  if not sig or sig == "" or not runtime or runtime == "" then return false end
+  local socket = runtime .. "/hypr/" .. sig .. "/.socket.sock"
+  local pipe = io.popen("test -S '" .. socket:gsub("'", "'\\''") .. "' && printf y")
+  local live = pipe and pipe:read("*a") == "y"
+  if pipe then pipe:close() end
+  return live
+end
+
+local function apply(kind, value)
+  if is_hyprland() then
+    os.execute("hyprctl hyprsunset " .. kind .. " " .. value .. " >/dev/null 2>&1")
+  elseif kind == "gamma" then
+    local brightness = math.max(0, math.min(1, tonumber(value) / 100))
+    os.execute("busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Brightness d "
+      .. string.format("%.2f", brightness) .. " >/dev/null 2>&1")
+  else
+    local temperature = math.max(1000, math.min(10000, math.floor(tonumber(value) + 0.5)))
+    os.execute("busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Temperature q "
+      .. temperature .. " >/dev/null 2>&1")
+  end
+end
+
 local function set_limits(kind, value)
   assert(tonumber(value), kind .. " must be a number: " .. tostring(value))
   value = string.format("%s", value)
-  os.execute("hyprctl hyprsunset " .. kind .. " " .. value .. " >/dev/null 2>&1")
+  apply(kind, value)
   return value
 end
 
@@ -95,8 +121,8 @@ local count = select("#", ...)
 
 if count == 0 then
   -- Apply what the plugin (or a previous call) saved.
-  os.execute("hyprctl hyprsunset gamma " .. gamma .. " >/dev/null 2>&1")
-  os.execute("hyprctl hyprsunset temperature " .. temp .. " >/dev/null 2>&1")
+  apply("gamma", gamma)
+  apply("temperature", temp)
 elseif count == 1 then
   local arg = args[1]
   if arg == "-h" or arg == "--help" or arg == "help" then

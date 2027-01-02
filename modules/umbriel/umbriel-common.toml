@@ -1,13 +1,14 @@
 # Mirrors modules/hyprland/hyprland-common.lua (keybinds, outputs, input, rules).
-# Cosmetics left at Umbriel defaults: no [animation]/[effects] sections here.
+# Hyprland plugins, floating-module behavior and animations are not
+# replicated; differences are noted next to the closest built-in setting.
 # Noctalia colors arrive via [include.optional] noctalia.toml — enable the
 # Umbriel template under Settings → Templates → Compositors.
 
 [general]
-autostart = ["noctalia", "wallpaperSchedule", "sunsetr"]
-# hyprland autostarts hyprsunset here; it needs Hyprland IPC, so sunsetr
-# replaces it. `bright` (modules/scripts/brightness.lua) is hyprctl-based too
-# and silently no-ops outside Hyprland — use `sunsetr set` there instead.
+autostart = ["noctalia-umbriel", "umbriel-dock-sync", "umbriel-float-place", "wallpaperSchedule", "wl-gammarelay-rs"]
+# no hyprsunset on Umbriel; wl-gammarelay-rs exposes gamma/temperature on
+# DBus for `bright` (modules/scripts/brightness.lua) and the Noctalia monitors
+# plugin. noctalia-umbriel runs Noctalia with the Umbriel bar profile.
 mod_key = "Super"
 xwayland = true
 show_cheatsheet = false
@@ -28,6 +29,9 @@ cyclic_workspaces = true
 [output.HDMI-A-1]
 enabled = false
 
+[output.HDMI-A-3]
+enabled = false
+
 [output.eDP-1]
 mode = "1920x1080@60"
 position = [0, 0]
@@ -45,8 +49,8 @@ gap = 5
 # = hyprland gaps_in; gaps_out 10 has no separate equivalent.
 
 [layout.scrolling]
-default_extent_fraction = 0.6
-# = hyprland scrolling column_width 0.6.
+default_extent_fraction = 0.45
+# = hyprland scrolling column_width 0.45.
 
 [layout.dwindle]
 preserve_split = true
@@ -54,11 +58,26 @@ preserve_split = true
 
 [layout.master]
 position = "left"
+new_on_top = true
+new_becomes_master = false
+# = hyprland master new_status = "slave"; new_on_active = "before" mapped to
+# new_on_top.
+
+[layout.stacking.drop_zone_actions]
+top = "maximize"
+# Top-edge drop maximizes to the usable area instead of top-half region.
 
 [appearance]
 border_width = 2
 corner_radius = 2
 # = hyprland border_size/rounding (noctalia suggests 10; hyprland wins).
+
+[appearance.shadow]
+enabled = true
+softness = 4
+offset_x = 0
+offset_y = 0
+# = hyprland shadow enabled, range 4 and default zero offset.
 
 [appearance.blur]
 enabled = false
@@ -69,7 +88,7 @@ layout = "pl"
 numlock_toggle = true
 
 [input.focus]
-follows_mouse = true
+follows_mouse = "sloppy"
 # = hyprland follow_mouse 1.
 
 [input.touchpad]
@@ -79,38 +98,39 @@ sensitivity = 0.1
 
 [input.mouse]
 sensitivity = -0.5
-# hyprland sets -0.5 per mouse (g403/vxe dongles); global until exact names
-# from `libinput list-devices` are added as [[input.device]] entries.
-# Gestures have no configurable equivalent; 3-finger workspace swipe is built in.
+# = hyprland global sensitivity -0.5 (per-device sensitivity entries are
+# commented out there; exact names can become [[input.device]] entries).
+# Hyprland's SUPER+swipe move/resize gestures have no Umbriel equivalent;
+# 3-finger workspace swipe is built in.
 
 [keybinds]
 # Defining this table replaces the built-in set, so everything wanted is here.
 
 # Launchers
 "Mod+T" = { action = "spawn wezterm", repeat = false }
+"Mod+Y" = { action = "spawn wezterm start --class wezterm-float", repeat = false }
 "Mod+B" = { action = "spawn brave", repeat = false }
-"Mod+E" = { action = "spawn nemo", repeat = false }
-"Mod+Y" = { action = "spawn noctalia msg bar-toggle", repeat = false }
-"Mod+N" = { action = "spawn noctalia msg panel-open control-center notifications", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
+"Mod+N" = { action = "spawn noctalia msg bar-toggle", repeat = false }
 "Mod+R" = { action = "spawn vicinae toggle", repeat = false }
 "Mod+V" = { action = "spawn vicinae vicinae://launch/clipboard/history", repeat = false }
 
-# Windows (Mod+F = float like hyprland; fullscreen lives on Mod+Shift+F)
+# Windows (native toggle; hyprland's custom Brave size preservation is not
+# replicated)
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+F" = { action = "window-toggle-floating", repeat = false }
-"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+P" = { action = "window-toggle-pinned", repeat = false }
-# hyprland double-binds P (pin, then pseudo wins); pinned is the sane pick.
-"Mod+Shift+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
 "Mod+W" = { action = "column-toggle-tabbed", repeat = false }
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 
-# Layout switchers (= hyprland M/D/S)
-"Mod+M" = "workspace-set-layout master"
-"Mod+D" = "workspace-set-layout dwindle"
-"Mod+S" = "workspace-set-layout scrolling"
+# Layout switchers (= hyprland SUPER+SHIFT M/D/S; F = floating module -> stacking)
+"Mod+Shift+M" = "workspace-set-layout master"
+"Mod+Shift+D" = "workspace-set-layout dwindle"
+"Mod+Shift+S" = "workspace-set-layout scrolling"
+"Mod+Shift+F" = "workspace-set-layout stacking"
 "Mod+Ctrl+R" = "window-cycle-primary-extent"
+# hyprland SUPER+SHIFT+CTRL+S vertical scrolling has no Umbriel equivalent.
 
 # Focus
 "Mod+Left" = "window-focus-left"
@@ -122,46 +142,59 @@ sensitivity = -0.5
 "Mod+K" = "window-focus-up"
 "Mod+J" = "window-focus-down"
 "Mod+F1" = "window-focus-next"
+"Alt+Ctrl+Tab" = "window-focus-next"
+# = hyprland ALT+CTRL+TAB window cycle next.
+"Alt+WheelUp" = "window-focus-left"
+"Alt+WheelDown" = "window-focus-right"
+# = hyprland ALT+mouse_up/down (horizontal only; no layout-aware direction).
 # No keyboard window-move binds, like hyprland; Mod+drag moves natively.
 
 # Workspaces 1-10 (10 on key 0), move (SHIFT), silent move (CTRL+SHIFT)
-"Mod+1" = "workspace-switch 1"
-"Mod+Shift+1" = "window-move-to-workspace 1"
-"Mod+Ctrl+Shift+1" = "window-move-to-workspace-silent 1"
-"Mod+2" = "workspace-switch 2"
-"Mod+Shift+2" = "window-move-to-workspace 2"
-"Mod+Ctrl+Shift+2" = "window-move-to-workspace-silent 2"
-"Mod+3" = "workspace-switch 3"
-"Mod+Shift+3" = "window-move-to-workspace 3"
-"Mod+Ctrl+Shift+3" = "window-move-to-workspace-silent 3"
-"Mod+4" = "workspace-switch 4"
-"Mod+Shift+4" = "window-move-to-workspace 4"
-"Mod+Ctrl+Shift+4" = "window-move-to-workspace-silent 4"
-"Mod+5" = "workspace-switch 5"
-"Mod+Shift+5" = "window-move-to-workspace 5"
-"Mod+Ctrl+Shift+5" = "window-move-to-workspace-silent 5"
-"Mod+6" = "workspace-switch 6"
-"Mod+Shift+6" = "window-move-to-workspace 6"
-"Mod+Ctrl+Shift+6" = "window-move-to-workspace-silent 6"
-"Mod+7" = "workspace-switch 7"
-"Mod+Shift+7" = "window-move-to-workspace 7"
-"Mod+Ctrl+Shift+7" = "window-move-to-workspace-silent 7"
-"Mod+8" = "workspace-switch 8"
-"Mod+Shift+8" = "window-move-to-workspace 8"
-"Mod+Ctrl+Shift+8" = "window-move-to-workspace-silent 8"
-"Mod+9" = "workspace-switch 9"
-"Mod+Shift+9" = "window-move-to-workspace 9"
-"Mod+Ctrl+Shift+9" = "window-move-to-workspace-silent 9"
-"Mod+0" = "workspace-switch 10"
-"Mod+Shift+0" = "window-move-to-workspace 10"
-"Mod+Ctrl+Shift+0" = "window-move-to-workspace-silent 10"
+# --index selects positions; bare numbers are workspace names in Umbriel.
+"Mod+1" = "workspace-switch --index 1"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Ctrl+Shift+1" = "window-move-to-workspace-silent --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Ctrl+Shift+2" = "window-move-to-workspace-silent --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Ctrl+Shift+3" = "window-move-to-workspace-silent --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Ctrl+Shift+4" = "window-move-to-workspace-silent --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Ctrl+Shift+5" = "window-move-to-workspace-silent --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Ctrl+Shift+6" = "window-move-to-workspace-silent --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Ctrl+Shift+7" = "window-move-to-workspace-silent --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Ctrl+Shift+8" = "window-move-to-workspace-silent --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
+"Mod+Ctrl+Shift+9" = "window-move-to-workspace-silent --index 9"
+"Mod+0" = "workspace-switch --index 10"
+"Mod+Shift+0" = "window-move-to-workspace --index 10"
+"Mod+Ctrl+Shift+0" = "window-move-to-workspace-silent --index 10"
 "Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
 "Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
-# = hyprland Mod+mouse_down/up workspace cycle.
+# = hyprland Mod+mouse_up/down (workgroups focus-prev/next replaced by
+# workspace cycling; workgroups group navigation has no equivalent).
 "Alt+Tab" = "workspace-focus-last"
 # = hyprland previous_per_monitor.
 
-# Overview = gloview on SUPER+TAB; Mod+O kept too
+# Region placement (hyprland floating-module snap; Umbriel stacking only)
+"Mod+Alt+Left" = "window-set-region left"
+"Mod+Alt+Right" = "window-set-region right"
+"Mod+Alt+Up" = "window-set-region top"
+"Mod+Alt+Down" = "window-set-region bottom"
+
+# Overview = built-in replacement for hyprland's SUPER+TAB scrolloverview plugin
 "Mod+Tab" = { action = "overview-toggle", repeat = false }
 "Mod+O" = { action = "overview-toggle", repeat = false }
 "Mod+Shift+Tab" = "scratchpad-focus-next"
@@ -172,12 +205,12 @@ sensitivity = -0.5
 "Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
 
 # Screenshots (grim/slurp/hyprpicker speak wlr protocols, compositor-agnostic)
-"Print" = { action = "spawn screencapture shot monitor", repeat = false }
-"Mod+Print" = { action = "spawn screencapture shot all", repeat = false }
-"Mod+Shift+S" = { action = "spawn screencapture shot area", repeat = false }
-"Mod+Shift+D" = { action = "spawn screencapture record area", repeat = false }
-"Mod+Shift+T" = { action = "spawn screencapture extract area pl", repeat = false }
-"Mod+Ctrl+Shift+T" = { action = "spawn screencapture extract area eng", repeat = false }
+"Print" = { action = "spawn screencapture shot all", repeat = false }
+"Mod+Print" = { action = "spawn screencapture shot monitor", repeat = false }
+"Mod+S" = { action = "spawn screencapture shot area", repeat = false }
+"Mod+D" = { action = "spawn screencapture record area", repeat = false }
+"Mod+Alt+E" = { action = "spawn screencapture extract area eng", repeat = false }
+"Mod+Alt+T" = { action = "spawn screencapture extract area pl", repeat = false }
 "Mod+Shift+C" = { action = "spawn hyprpicker -a -q -r", repeat = false }
 
 # Media keys (locked = work on lock screen; volume repeats like hyprland bindel)
@@ -192,6 +225,13 @@ sensitivity = -0.5
 
 # Mouse drag/resize needs no binds; Mod+drag moves, Mod+right-drag resizes.
 
+# Built-in title bars in stacking replace Hyprland's hyprbars plugin.
+[[window_rule]]
+match.layout = "stacking"
+title_bar = "on"
+
+# Rules without an Umbriel equivalent (suppress_event = maximize, Xwayland
+# empty-class no-focus) are skipped.
 [[window_rule]]
 match.app_id = "^(Emulator)$"
 default_floating = true
@@ -200,6 +240,12 @@ default_floating = true
 match.app_id = "[Ww][Aa][Yy][Dd][Rr][Oo][Ii][Dd]"
 default_floating = true
 # ECMAScript has no (?i); hyprland class "(?i).*waydroid.*" spelled out.
+
+# Floating geometry (20px margins, right/left/centered placement, cascade)
+# is applied by umbriel-float-place.py on stacking workspaces.
+[[window_rule]]
+match.app_id = "^(wezterm-float)$"
+default_floating = true
 
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"
@@ -227,8 +273,6 @@ match.is_alone = true
 default_maximize_to_edges = true
 # = hyprland smart gaps/borders: a lone tiled window drops gaps, struts and
 # borders. Reverts automatically when a second tiled window appears.
-# (is_alone counts tiled windows only; hyprland w[tv1]/f[1] workspace rules
-# and the xwayland no-focus rule still have no equivalent; skipped.)
 
 [[layer_rule]]
 match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
@@ -247,3 +291,4 @@ window_drag_toggle = "floating"
 
 [animation.workspaces]
 enabled = false
+# hyprland workspace fade style has no direct Umbriel equivalent.

@@ -1,6 +1,12 @@
 # HOST: DESKTOP — mirrors modules/hyprland/hyprland-desktop.lua.
 # Pinning workspace 1 to DP-3 has no Umbriel equivalent (workspaces are
-# per-output); skipped. `bright 50 4000` is hyprctl-based; use `sunsetr set`.
+# per-output); skipped. Clash Royale's suppress_event = "fullscreen" has no
+# Umbriel equivalent; skipped.
+
+[general]
+autostart = ["noctalia-umbriel", "umbriel-dock-sync", "umbriel-float-place", "wallpaperSchedule", "wl-gammarelay-rs", "sleep 1 && bright 43 4000"]
+# Replaces the common autostart array (TOML includes replace arrays); adds the
+# delayed gamma/temperature startup from hyprland-desktop.lua.
 
 [[window_rule]]
 match.app_id = "^(com\\.saivert\\.pwvucontrol)$"
@@ -19,3 +25,9 @@ default_floating_size_px = { width = 700, height = 900 }
 default_position = { x = 0, y = 0, anchor = "center" }
 # hyprland uses absolute moves (850,470 / 1315,315 / center); center keeps
 # them resolution-independent.
+
+[[window_rule]]
+match.app_id = "^(com\\.supercell\\.clashroyale)$"
+default_floating = true
+default_pinned = true
+# hyprland also suppresses fullscreen requests; no Umbriel equivalent.

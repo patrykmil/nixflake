@@ -1,0 +1,14 @@
+[include]
+files = [ "~/.config/noctalia/config.toml" ]
+
+[bar.default]
+start = [ "group:g1", "workspaces" ]
+
+[plugins]
+enabled = [ "patrykmil/monitors" ]
+
+[widget.workspace-groups]
+enabled = false
+
+[widget.workspaces]
+enabled = true
